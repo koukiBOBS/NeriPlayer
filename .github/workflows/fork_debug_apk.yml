@@ -1,6 +1,8 @@
 name: Fork Debug APK
 
 on:
+  push:
+    branches: [ build/fork-debug-apk ]
   workflow_dispatch:
 
 permissions:
