@@ -2,7 +2,7 @@ name: Fork Debug APK
 
 on:
   push:
-    branches: [ build/fork-debug-apk ]
+    branches: [ build/fork-debug-apk, build/apk-both ]
   workflow_dispatch:
 
 permissions:
@@ -36,6 +36,9 @@ jobs:
 
       - name: Unit test Bilibili download request
         run: ./gradlew :download:runtime:testDebugUnitTest --tests "*BiliAudioDownloadRequestTest*" --stacktrace
+
+      - name: Unit test lyric offset state
+        run: ./gradlew :app:testDebugUnitTest --tests "*NowPlayingLyricSettingsSheetTest*" --stacktrace
 
       - name: Build debug APK
         run: ./gradlew :app:assembleDebug --stacktrace
